@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6eb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+                opacity: 1;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .heart-2 { top: 20%; right: 15%; animation-delay: 1s; }
+        .heart-3 { bottom: 15%; left: 20%; animation-delay: 2s; }
+        .heart-4 { bottom: 25%; right: 10%; animation-delay: 1.5s; }
+        .heart-5 { top: 50%; left: 5%; animation-delay: 0.5s; }
+        .heart-6 { top: 40%; right: 8%; animation-delay: 2.5s; }
+
+        /* Pulse animation for title */
+        @keyframes pulse-glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(236, 72, 153, 0.8), 0 0 60px rgba(236, 72, 153, 0.5);
+            }
+        }
+
+        .pulse-title {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Flower falling animation */
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .flower {
+            position: fixed;
+            font-size: 2.5rem;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Bounce animation */
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .bounce-in {
+            animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Success message animation */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fade-in-up 0.8s ease-out;
+        }
+
+        /* Cat image container */
+        .cat-container {
+            transition: transform 0.3s ease;
+        }
+
+        .cat-container:hover {
+            transform: scale(1.05);
+        }
+
+        /* Button transitions */
+        .btn-transition {
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .btn-transition:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-transition:active {
+            transform: translateY(0);
+        }
+
+        /* Shake animation for No button */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    
+    <!-- Floating hearts background -->
+    <div class="floating-heart heart-1">💕</div>
+    <div class="floating-heart heart-2">💗</div>
+    <div class="floating-heart heart-3">💖</div>
+    <div class="floating-heart heart-4">💝</div>
+    <div class="floating-heart heart-5">💓</div>
+    <div class="floating-heart heart-6">💞</div>
+
+    <!-- Main content -->
+    <div class="relative z-10 w-full max-w-2xl">
+        <!-- Card -->
+        <div id="mainCard" class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-12 bounce-in">
+            
+            <!-- Title -->
+            <h1 class="text-4xl md:text-6xl font-bold text-center mb-8 text-pink-600 pulse-title">
+                Will you be my Valentine? 💘
+            </h1>
+
+            <!-- Cat GIF -->
+            <div class="cat-container mb-8 flex justify-center">
+                <img 
+                    id="catGif" 
+                    src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcTB2Zm9haTVxdmYzYmR6Zm5ueDk2d2JxZTN6N3pqZWZ6M3Qwajh4NyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/DrnAYezNaxgK3F69JE/giphy.gif"
+                    alt="Cute cat" 
+                    class="rounded-2xl shadow-lg w-full max-w-md h-64 md:h-80 object-cover"
+                >
+            </div>
+
+            <!-- Buttons -->
+            <div id="buttonContainer" class="relative flex flex-col sm:flex-row gap-4 justify-center items-center min-h-[80px]">
+    <button 
+        id="yesBtn" 
+        class="btn-transition relative z-20 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold py-4 px-8 rounded-full shadow-lg text-xl"
+        style="transform-origin: center;"
+    >
+        💖 Yes
+    </button>
+    <button 
+        id="noBtn" 
+        class="btn-transition relative z-10 bg-gradient-to-r from-gray-400 to-gray-500 hover:from-gray-500 hover:to-gray-600 text-white font-bold py-4 px-8 rounded-full shadow-lg text-xl"
+    >
+        💔 No
+    </button>
+</div>
+
+            <!-- Success Message (hidden initially) -->
+            <div id="successMessage" class="hidden mt-8 text-center">
+                <div class="text-3xl md:text-4xl font-bold text-rose-600 mb-4 fade-in-up">
+                    Yay! You just made me the happiest person 💐💖
+                </div>
+                <div class="text-xl text-pink-500 fade-in-up">
+                    ✨ I can't wait to celebrate with you! ✨
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sad cat GIFs array
+        const sadCatGifs = [
+            'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanU3bm1rMXU5d21nYnhtY2ExNXh1Y2YydGdlczc5NGo5dmFlOTVuaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/aWMJvA76tNnBR9gkpT/giphy.gif',
+            'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanU3bm1rMXU5d21nYnhtY2ExNXh1Y2YydGdlczc5NGo5dmFlOTVuaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/7AzEXdIb1wyCTWJntb/giphy.gif',
+            'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanU3bm1rMXU5d21nYnhtY2ExNXh1Y2YydGdlczc5NGo5dmFlOTVuaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/CM1rHbKDMH2BW/giphy.gif',
+            'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanU3bm1rMXU5d21nYnhtY2ExNXh1Y2YydGdlczc5NGo5dmFlOTVuaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/sLkIthus9lEwoe7PRx/giphy.gif',
+            'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanU3bm1rMXU5d21nYnhtY2ExNXh1Y2YydGdlczc5NGo5dmFlOTVuaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/esuCuMhXE4kksVpqbB/giphy.gif'
+        ];
+
+        // Flower emojis
+        const flowers = ['🌸', '🌺', '🌻', '🌷', '🌹', '💐', '🏵️', '🌼'];
+
+        let currentSadIndex = 0;
+        let noClickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const catGif = document.getElementById('catGif');
+        const buttonContainer = document.getElementById('buttonContainer');
+        const successMessage = document.getElementById('successMessage');
+        const mainCard = document.getElementById('mainCard');
+
+        // No button click handler
+        noBtn.addEventListener('click', function() {
+    noClickCount++;
+    
+    // Add shake animation
+    noBtn.classList.add('shake');
+    setTimeout(() => noBtn.classList.remove('shake'), 300);
+    
+    // Change to sad cat GIF
+    catGif.src = sadCatGifs[currentSadIndex];
+    currentSadIndex = (currentSadIndex + 1) % sadCatGifs.length;
+    
+    // Make Yes button bigger (increase by 20% each time for faster growth)
+    const currentScale = 1 + (noClickCount * 0.2);
+    yesBtn.style.transform = `scale(${currentScale})`;
+    
+    // Optional: Make the card shake too
+    mainCard.classList.add('shake');
+    setTimeout(() => mainCard.classList.remove('shake'), 300);
+});
+
+        // Yes button click handler
+        yesBtn.addEventListener('click', function() {
+            // Hide buttons
+            buttonContainer.style.display = 'none';
+            
+            // Show success message
+            successMessage.classList.remove('hidden');
+            
+            // Change to happy cat
+            catGif.src = 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGJ5bHF4b3V2emkzcWJ6dWozam9lZ3FmcGV0NWcybjJkcjVka3J5OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif';
+            
+            // Create falling flowers
+            createFlowers();
+            
+            // Change background to more vibrant
+            document.body.style.background = 'linear-gradient(135deg, #ffeef8 0%, #ffc9ea 50%, #ff9ed5 100%)';
+        });
+
+        // Create falling flowers animation
+        function createFlowers() {
+            const flowerCount = 30;
+            
+            for (let i = 0; i < flowerCount; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.className = 'flower';
+                    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    
+                    // Random horizontal position
+                    flower.style.left = Math.random() * 100 + '%';
+                    
+                    // Random animation duration (3-6 seconds)
+                    const duration = 3 + Math.random() * 3;
+                    flower.style.animationDuration = duration + 's';
+                    
+                    // Random delay
+                    flower.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    document.body.appendChild(flower);
+                    
+                    // Remove flower after animation completes
+                    setTimeout(() => {
+                        flower.remove();
+                    }, (duration + 0.5) * 1000);
+                }, i * 100);
+            }
+        }
+
+        // Add some sparkle on hover for buttons
+        yesBtn.addEventListener('mouseenter', function() {
+            this.style.boxShadow = '0 0 30px rgba(236, 72, 153, 0.6)';
+        });
+        
+        yesBtn.addEventListener('mouseleave', function() {
+            this.style.boxShadow = '';
+        });
+    </script>
+</body>
+</html>
